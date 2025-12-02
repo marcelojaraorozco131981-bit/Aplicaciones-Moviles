@@ -1,0 +1,103 @@
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white p-8 rounded-lg shadow-lg">
+    <header class="mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">
+        @if (isEditMode()) {
+          Editar Planta
+        } @else {
+          Agregar Nueva Planta
+        }
+      </h2>
+      <p class="text-sm text-gray-500">
+        @if (isEditMode()) {
+          Actualiza los detalles de tu compañera verde.
+        } @else {
+          Completa los detalles de tu nueva compañera verde.
+        }
+      </p>
+    </header>
+    <form [formGroup]="plantForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700">Nombre de la Planta</label>
+        <input type="text" id="name" formControlName="name"
+               class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
+               placeholder="Ej: Monstera Deliciosa">
+        @if (plantForm.get('name')?.invalid && plantForm.get('name')?.touched) {
+          <p class="mt-1 text-xs text-red-600">El nombre es requerido.</p>
+        }
+      </div>
+
+      <div>
+        <label for="location" class="block text-sm font-medium text-gray-700">Ubicación</label>
+        <input type="text" id="location" formControlName="location"
+               class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm"
+               placeholder="Ej: Sala de estar">
+        @if (plantForm.get('location')?.invalid && plantForm.get('location')?.touched) {
+          <p class="mt-1 text-xs text-red-600">La ubicación es requerida.</p>
+        }
+      </div>
+
+      <div>
+        <label for="nextWatering" class="block text-sm font-medium text-gray-700">Próximo Riego</label>
+        <input type="date" id="nextWatering" formControlName="nextWatering"
+               class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+        @if (plantForm.get('nextWatering')?.invalid && plantForm.get('nextWatering')?.touched) {
+          <p class="mt-1 text-xs text-red-600">La fecha del próximo riego es requerida.</p>
+        }
+      </div>
+
+      <div>
+        <label for="nextFertilizing" class="block text-sm font-medium text-gray-700">Próxima Fertilización</label>
+        <input type="date" id="nextFertilizing" formControlName="nextFertilizing"
+               class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm">
+        @if (plantForm.get('nextFertilizing')?.invalid && plantForm.get('nextFertilizing')?.touched) {
+          <p class="mt-1 text-xs text-red-600">La fecha de la próxima fertilización es requerida.</p>
+        }
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Foto de la Planta</label>
+        <div class="mt-1">
+          <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden">
+          <div (click)="fileInput.click()"
+               class="flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md cursor-pointer hover:border-green-500 transition-colors">
+            @if (imagePreview()) {
+              <img [src]="imagePreview()" alt="Vista previa de la planta" class="h-48 w-auto object-cover rounded-md">
+            } @else {
+              <div class="space-y-1 text-center">
+                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                  <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="flex text-sm text-gray-600 justify-center">
+                  <p class="pl-1">Seleccionar una foto</p>
+                </div>
+                <p class="text-xs text-gray-500">
+                  Click para cargar o tomar una foto
+                </p>
+              </div>
+            }
+          </div>
+        </div>
+         @if (plantForm.get('imageUrl')?.invalid && plantForm.get('imageUrl')?.touched) {
+          <p class="mt-1 text-xs text-red-600">La foto es requerida.</p>
+        }
+      </div>
+
+      <div class="flex justify-end space-x-4 pt-2">
+        <button type="button" (click)="onCancel()"
+                class="px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="plantForm.invalid"
+                class="px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">
+          @if (isEditMode()) {
+            Actualizar Planta
+          } @else {
+            Guardar Planta
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

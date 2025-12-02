@@ -1,0 +1,7 @@
+{
+  "name": "Registro de Plantas",
+  "description": "An application to log and view information about your plants, including location, watering, and fertilization schedules, with a photo gallery for each plant.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

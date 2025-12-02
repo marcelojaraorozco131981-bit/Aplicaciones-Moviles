@@ -1,0 +1,8 @@
+
+<div class="min-h-screen bg-green-50/50">
+  @if (!isLoggedIn()) {
+    <app-login (loginSuccess)="handleLoginSuccess()"></app-login>
+  } @else {
+    <app-plant-dashboard (logout)="handleLogout()"></app-plant-dashboard>
+  }
+</div>
